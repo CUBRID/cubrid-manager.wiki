@@ -6,7 +6,7 @@ Now we explain how you run CUBRID Manager on your Eclipse IDE due to debugging a
 
 ### Prerequisites
 
-First of all, CUBRID Manager application runs under Eclipse RCP platform 3.6~3.7 which means that it couldn't be provided latest RCP platform, so you must install Eclipse 3.7 latest version in order to run CUBRID Manager from the source code. Here, you can see a proper version of Eclipse IDE:
+First of all, CUBRID Manager application runs under Eclipse RCP platform 3.6~3.7 which means that it couldn't be provided latest RCP platform, so `you must install Eclipse 3.7 latest version` in order to run CUBRID Manager from the source code. Here, you can see a proper version of Eclipse IDE:
 
 Eclipse for RCP and RAP Developers (3.7 SR2)
 http://eclipse.org/downloads/packages/release/indigo/sr2
