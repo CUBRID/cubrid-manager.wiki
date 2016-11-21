@@ -28,8 +28,9 @@ You can import several projects into your Eclipse IDE by using "Import" > "Exist
 
 ![2016-11-21 11 30 36](https://cloud.githubusercontent.com/assets/1791415/20468831/00debb76-afde-11e6-8e70-ec26f1cbf4d5.png)
 
-
 After imported all projects, expand the `com.cubrid.cubridmanager.app` project on your Eclipse project navigation.
+
+### Run an application
 
 Open the `com.cubrid.cubridmanager.app.product` by using twice clicking, and you can see the product dialog.
 
@@ -46,3 +47,5 @@ Now it generated a run configuration and you need to change an arguement in `Arg
 Add `-data @noDefault` in the `Arguments` tab of the `Run Configuration` dialog. Without the option in your launch configuration, you can't pass the workspace dialog due to a kind of workspace error.
 
 Save above change in the dialog, and run this configuration, you will see CUBRID Manager banner of the application.
+
+Congratulations! Now you can run and debug CUBRID Manager on your Eclipse IDE.
