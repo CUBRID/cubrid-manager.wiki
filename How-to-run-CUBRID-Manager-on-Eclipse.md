@@ -2,7 +2,7 @@ CUBRID Manager (CM) is the most powerful database administration tool for DBAs e
 
 The CUBRID Manager Client utility is written in Java with Eclipse RCP platform and can be run in any environment that supports Java.
 
-Now we explain how you run CUBRID Manager on your Eclipse IDE due to debugging and develop some features.
+Now we explain how you run CUBRID Manager on your Eclipse IDE due to debugging and development some features.
 
 ### Prerequisites
 
