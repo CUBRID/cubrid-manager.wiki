@@ -1,4 +1,4 @@
-CUBRID Manager (CM) is the most powerful database administration tool for DBAs. It has a convenient and intuitive Graphical User Interface (GUI) and provides powerful tools to manage the databases, brokers, execute queries and view their results, and many more.
+CUBRID Manager (CM) is the most powerful database administration tool for DBAs even Developers who develop an application with CUBRID DB. It has a convenient and intuitive Graphical User Interface (GUI) and provides powerful tools to manage the databases, brokers, execute queries and view their results, and many more.
 
 The CUBRID Manager Client utility is written in Java with Eclipse RCP platform and can be run in any environment that supports Java.
 
