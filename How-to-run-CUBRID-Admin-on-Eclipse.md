@@ -27,6 +27,7 @@ cd cubrid-manager
 2. Paste the following URL into the **Work with** field and press Enter:
 ```
 https://ftp.cubrid.org/CUBRID_Tools/Dev/sites/rcp/cubridmanager/p2-site/
+https://download.eclipse.org/tools/gef/classic/release/3.20.0
 ```
 3. Once the plug-in list load, click **Select All ▸ Next**.
 4. Complete the wizard and click **Finish**.
