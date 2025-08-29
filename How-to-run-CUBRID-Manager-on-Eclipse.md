@@ -1,51 +1,97 @@
-CUBRID Manager (CM) is the most powerful database administration tool for DBAs even Developers who develop an application with CUBRID DB. It has a convenient and intuitive Graphical User Interface (GUI) and provides powerful tools to manage the databases, brokers, execute queries and view their results, and many more.
+> New to developing CUBRID Admin (CA) with Eclipse? Follow this step-by-step guide and you'll go from cloning the repository to building, running, and debugging, all in one sitting. This guide assumes Eclipse IDE 2025-06.
 
-The CUBRID Manager Client utility is written in Java with Eclipse RCP platform and can be run in any environment that supports Java.
+## Prerequisites
 
-Now we explain how you run CUBRID Manager on your Eclipse IDE due to debugging and development some features.
+Component | Recommended Version | Download
+-- | -- | --
+Eclipse IDE for RCP and RAP Developers | 2025‑03 | https://www.eclipse.org/downloads/packages/release/2025-03/r
+Java Development Kit (JDK) | 21 | https://adoptium.net/temurin/releases/?os=any&arch=any&version=21
+Apache Maven | ≥ 3.9.0 | https://maven.apache.org/download.cgi
+Git | ≥ 2.40 | https://git-scm.com/downloads
 
-### Prerequisites
+## Clone the Source
+Open a terminal, move to your workspace directory, and run:
+```
+# 1) Clone the offical repo
+git clone https://github.com/CUBRID/cubrid-manager.git
 
-First of all, CUBRID Manager application runs under Eclipse RCP platform 3.6~3.7 which means that it couldn't be provided latest RCP platform, so `you must install Eclipse 3.7 latest version` in order to run CUBRID Manager from the source code. Here, you can see a proper version of Eclipse IDE:
+# 2) Enter the repo
+cd cubrid-manager
 
-Eclipse for RCP and RAP Developers (3.7 SR2)
-http://eclipse.org/downloads/packages/release/indigo/sr2
+# 3) First build - downloads a lot of Maven artifacts, so be patient
+./build.sh   # macOS / Linux
+```
 
-And then, you also should install required plugins in a plugin directory of your Eclipse IDE. You can find those plugins on http://ftp.cubrid.org/CUBRID_Tools/Dev/plugins/ site.
+## Install the CUBRID Eclipse Plug-ins
+1. In Eclipse opne **Help ▸ Install New Software…**
+2. Paste the following URL into the **Work with** field and press Enter:
+```
+https://ftp.cubrid.org/CUBRID_Tools/Dev/sites/rcp/cubridmanager/p2-site/
+```
+3. Once the plug-in list load, click **Select All ▸ Next**.
+4. Complete the wizard and click **Finish**.
+5. When prompted, restart Eclipse.
 
-- org.apache.log4j_1.2.13.v200806030600.jar
-- slf4j-api-1.6.6.jar
-- slf4j-log4j12-1.6.6.jar
-- qb_zest_plugins.zip
+> Verify the installation via **Help ▸ About Eclipse IDE ▸ Installation Details** search for `cubrid`.
 
-### Checkout source code
+## Import the Project
+1. **File ▸ Import...**
+2. Select **Maven ▸ Existing Maven Projects**.
+3. Set **Root Directory** to the cloned `cubrid-manager` folder and click **Finish**.
+4. Wait until the Progress view is idle (the first dependency resolution may take several minutes).
+5. If red error markers remain, run **Project ▸ Maven ▸ Update Project...**.
+6. If Eclipse proposes installing **Tycho Project Configurators**, click **Cancel**.
+> If you've already installed it, proceed to "Did you install Tycho Project Configurators?" below.
 
-You can clone latest source code of CUBRID Manager from https://github.com/CUBRID/cubrid-manager.git with the master branch.
+## Run & Debug
+#### Desktop Mode (RCP)
+1. Toolbar **Debug ▼ ▸ Debug Configurations…**
+2. Right-click **Eclipse Application ▸ New**.
+3. Name: `desktop.product`
+4. Program to Run: `com.cubrid.cubridmanager.app.product`
+5. On the **Plug-ins** tab click **Add Required Plug-ins**.
+6. **Apply ▸ Debug**.
 
-### Import projects
+## Did you install Tycho Project Configurators?
+whenever M2E detects plug-in-style projects it pops up a prompt to install **Tycho Project Configurators**. **Skip this prompt**. CA already includes its own Tycho setup, and adding extra configurators will cause conflicts. If you have already installed them, choose one of the two fixes below.
 
-You can import several projects into your Eclipse IDE by using "Import" > "Existing Projects into Workspace" menu. If you choose a root directory of projects, you can see many projects in `Projects` pane and you can import them all onto your workspace of Eclipse IDE.
+#### Remove Tycho Configuratiors
+1. **Help ▸ About Eclipse ▸ Installation Details**.
+2. Select Tycho Project Configurators and click **Uninstall...**, then restart Eclipse.
+3. After restart, run **Project ▸ Maven ▸ Update Project...** to resynchronise metadata.
 
-![2016-11-21 11 30 36](https://cloud.githubusercontent.com/assets/1791415/20468831/00debb76-afde-11e6-8e70-ec26f1cbf4d5.png)
-
-After imported all projects, expand the `com.cubrid.cubridmanager.app` project on your Eclipse project navigation.
-
-### Run an application
-
-Open the `com.cubrid.cubridmanager.app.product` by using twice clicking, and you can see the product dialog.
-
-Click the `Synchronize` on the `Testing` of the product overview.
-
-Click `Launch an Eclipse application`, after you run it once, you can see this configuration to launch this app under the `run` button on the toolbar.
-
-![1](https://cloud.githubusercontent.com/assets/1791415/20468926/e0c18020-afde-11e6-8117-ef6ae79ec866.png)
-
-Now it generated a run configuration and you need to change an arguement in `Arguments` tab of the run configuration.
-
-![2](https://cloud.githubusercontent.com/assets/1791415/20468930/e7d906f8-afde-11e6-916f-26ae51af8e0d.png)
-
-Add `-data @noDefault` in the `Arguments` tab of the `Run Configuration` dialog. Without the option in your launch configuration, you can't pass the workspace dialog due to a kind of workspace error.
-
-Save above change in the dialog, and run this configuration, you will see CUBRID Manager banner of the application.
-
-Congratulations! Now you can run and debug CUBRID Manager on your Eclipse IDE.
+#### Manual Lifecycle Mapping
+1. **Windows ▸ Preferences ▸ Maven ▸ Lifecycle mapping** and click **Open workspace lifecycle mappings metadata**, then switch to the **Source** view.
+2. Write the following configuration, save the file, and restart Eclipse.
+```xml
+<lifecycleMappingMetadata>
+    <pluginExecutions>
+        <pluginExecution>
+            <pluginExecutionFilter>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>tycho-packaging-plugin</artifactId>
+                <versionRange>[1.0.0,)</versionRange>
+                <goals>
+                    <goal>package-plugin</goal>
+                    <goal>package-feature</goal>
+                </goals>
+            </pluginExecutionFilter>
+            <action>
+                <configurator>
+                    <id>org.eclipse.m2e.pde.connector.configurator.tycho</id>
+                </configurator>
+            </action>
+        </pluginExecution>
+    </pluginExecutions>
+    <lifecycleMappingFilters>
+        <lifecycleMappingFilter>
+            <symbolicName>org.eclipse.m2e.pde.connector</symbolicName>
+            <versionRange>[2.1.2,)</versionRange>
+            <packagingTypes>
+                <packagingType>eclipse-plugin</packagingType>
+                <packagingType>eclipse-feature</packagingType>
+            </packagingTypes>
+        </lifecycleMappingFilter>
+    </lifecycleMappingFilters>
+</lifecycleMappingMetadata>
+```
